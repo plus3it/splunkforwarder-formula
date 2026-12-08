@@ -1,6 +1,4 @@
 [![license](https://img.shields.io/github/license/plus3it/splunkforwarder-formula.svg)](./LICENSE)
-[![Travis-CI Build Status](https://travis-ci.org/plus3it/splunkforwarder-formula.svg)](https://travis-ci.org/plus3it/splunkforwarder-formula)
-[![AppVeyor Build Status](https://ci.appveyor.com/api/projects/status/github/plus3it/splunkforwarder-formula?branch=master&svg=true)](https://ci.appveyor.com/project/plus3it/splunkforwarder-formula)
 
 # splunkforwarder-formula
 
@@ -55,11 +53,13 @@ will be forwarded to the Splunk collector.
 **Example**:
 
 ```yaml
-log_local:
-  contents: |
-      category.StatusMgr=WARN
-      category.TcpOutputProc=WARN
-      category.FilesystemChangeWatcher=ERROR
+splunkforwarder:
+  lookup:
+    log_local:
+      contents: |
+          category.StatusMgr=WARN
+          category.TcpOutputProc=WARN
+          category.FilesystemChangeWatcher=ERROR
 ```
 
 ### (Windows) splunkforwarder:lookup:inputs
@@ -73,9 +73,11 @@ INI-formatted `inputs.conf` file. For syntax and INI sections options, see
 **Example**:
 
 ```yaml
-inputs:
-  sections:
-    'monitor://C:\path\to\app.log': {}
+splunkforwarder:
+  lookup:
+    inputs:
+      sections:
+        'monitor://C:\path\to\app.log': {}
 ```
 
 
@@ -147,7 +149,7 @@ This parameter is a map containing the `client_name` and `target_uri` keys.
 splunkforwarder:
   lookup:
     deploymentclient:
-      client_name: splunk-uf-windows-srv
+      client_name: splunk-uf-linux-srv
       target_uri: 'hostname.domainname:9098'
 ```
 
@@ -163,7 +165,9 @@ the Splunk service.
 **Example**:
 
 ```yaml
-service_opts: --accept-license
+splunkforwarder:
+  lookup:
+    service_opts: --accept-license
 ```
 
 ### (Linux) splunkforwarder:lookup:log_local
@@ -179,11 +183,13 @@ will be forwarded to the Splunk collector.
 **Example**:
 
 ```yaml
-log_local:
-  contents: |
-      category.StatusMgr=WARN
-      category.TcpOutputProc=WARN
-      category.FilesystemChangeWatcher=ERROR
+splunkforwarder:
+  lookup:
+    log_local:
+      contents: |
+          category.StatusMgr=WARN
+          category.TcpOutputProc=WARN
+          category.FilesystemChangeWatcher=ERROR
 ```
 
 ### (Linux) splunkforwarder:lookup:inputs
@@ -197,9 +203,30 @@ INI-formatted `inputs.conf` file. For syntax and INI sections options, see
 **Example**:
 
 ```yaml
-inputs:
-  sections:
-    'monitor:///path/to/app.log': {}
+splunkforwarder:
+  lookup:
+    inputs:
+      sections:
+        'monitor:///path/to/app.log': {}
+```
+
+### (Linux) splunkforwarder:lookup:client_out_ports
+
+This parameter is a list of outbound TCP ports that the formula opens with
+`firewall-cmd` for communication with the Splunk collector.
+
+>**Required**: `False`
+>
+>**Default**: `[8089, 9997]`
+
+**Example**:
+
+```yaml
+splunkforwarder:
+  lookup:
+    client_out_ports:
+      - 8089
+      - 9997
 ```
 
 ### (Linux) splunkforwarder:lookup:package
