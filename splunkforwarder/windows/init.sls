@@ -35,7 +35,7 @@ splunkforwarder-log-local.cfg:
       - service: splunkforwarder-service-start
 
 {%- if splunkforwarder.inputs.get('sections') %}
-splunkforwader-create-inputs.conf:
+splunkforwarder-create-inputs.conf:
   file.managed:
     - name: {{ splunkforwarder.inputs.conf }}
     - makedirs: True

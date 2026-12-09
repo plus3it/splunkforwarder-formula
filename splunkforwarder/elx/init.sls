@@ -1,10 +1,9 @@
 #
-# This salt state attempts to download and install the correct Splunk
-# client-agent for the host's architecture. Further, the state will attempt
-# to locate and install appropriate client configuration files. Th salt state
-# will also add the requisite iptables exceptions to the OUTPUT filter to
-# allow communications between the local Splunk agent and the remote Splunk
-# Enterprise collector.
+# This salt state installs the Splunk client-agent from the RPM at
+# `package_url`. Further, the state writes the client configuration files
+# from pillar. The salt state will also add the requisite firewall-cmd direct
+# rules to the OUTPUT chain to allow communications between the local Splunk
+# agent and the remote Splunk Enterprise collector.
 #
 #################################################################
 

@@ -4,14 +4,12 @@ splunkforwarder:
 
     ##############################################################
     # WINDOWS: Required parameters for the splunkforwarder-formula
-    # Uncomment and set the required parameters, or the formula
-    # will fail.
     ##############################################################
 
     # deploymentclient.conf contains the information necessary for connecting
     # to the splunk server.
     # deploymentclient:client_name is an identifier for the client environment
-    # deploymentclient:target_uri is is the fqdn:port of the splunk collector
+    # deploymentclient:target_uri is the fqdn:port of the splunk collector
     deploymentclient:
       client_name: splunk-uf-windows-srv
       target_uri: 'hostname.domainname:9098'
